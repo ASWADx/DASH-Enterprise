@@ -1,13 +1,7 @@
-/* ═══════════════════════════════════════════════
-   DASH Enterprise — سكربتات الموقع
-   بدون أي مكتبات خارجية — أمان كامل
-   ═══════════════════════════════════════════════ */
 "use strict";
 
-// وضع الحركات (المحتوى يبقى ظاهرًا لو تعطلت السكربتات)
 document.body.classList.add("js");
 
-// شبكة أمان: أظهر كل شيء بعد ثانية ونصف مهما صار
 setTimeout(() => {
   document.querySelectorAll(".reveal:not(.on)").forEach(el => el.classList.add("on"));
   document.querySelectorAll("[data-count]").forEach(el => {
@@ -15,7 +9,6 @@ setTimeout(() => {
   });
 }, 1500);
 
-// ═══ قائمة الموبايل ═══
 const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
 if (menuBtn && navLinks) {
@@ -25,7 +18,6 @@ if (menuBtn && navLinks) {
   );
 }
 
-// ═══ تمييز رابط الصفحة الحالية ═══
 (() => {
   const here = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   document.querySelectorAll(".nav-links a").forEach(a => {
@@ -36,7 +28,6 @@ if (menuBtn && navLinks) {
   });
 })();
 
-// ═══ حركة الظهور عند التمرير ═══
 const revObs = new IntersectionObserver((entries) => {
   entries.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add("on"); revObs.unobserve(e.target); }
@@ -44,7 +35,6 @@ const revObs = new IntersectionObserver((entries) => {
 }, { threshold: 0.1 });
 document.querySelectorAll(".reveal").forEach(el => revObs.observe(el));
 
-// ═══ عدّادات الأرقام ═══
 function animateCount(el) {
   const target = parseInt(el.dataset.count, 10);
   const start = performance.now();
@@ -62,7 +52,6 @@ const cObs = new IntersectionObserver((entries) => {
 }, { threshold: 0.5 });
 document.querySelectorAll("[data-count]").forEach(el => cObs.observe(el));
 
-// ═══ الأسئلة: سؤال واحد مفتوح فقط ═══
 document.querySelectorAll(".faq-list details").forEach(d => {
   d.addEventListener("toggle", () => {
     if (d.open) {
@@ -71,7 +60,25 @@ document.querySelectorAll(".faq-list details").forEach(d => {
   });
 });
 
-// ═══ قصاصات احتفال عند الضغط على الأزرار الرئيسية 🎉 ═══
+const upsell = document.getElementById("upsellModal");
+if (upsell) {
+  document.querySelectorAll("[data-open-upsell]").forEach(b => {
+    b.addEventListener("click", (e) => {
+      e.preventDefault();
+      upsell.classList.add("open");
+    });
+  });
+  upsell.querySelectorAll("[data-close]").forEach(b =>
+    b.addEventListener("click", () => upsell.classList.remove("open"))
+  );
+  upsell.addEventListener("click", (e) => {
+    if (e.target === upsell) upsell.classList.remove("open");
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") upsell.classList.remove("open");
+  });
+}
+
 function confetti(x, y) {
   const colors = ["#7c5cff", "#ff7ac3", "#ffce3c", "#2dd4bf", "#ff8a4c", "#58c7f3"];
   for (let i = 0; i < 16; i++) {
@@ -95,6 +102,6 @@ function confetti(x, y) {
       .onfinish = () => p.remove();
   }
 }
-document.querySelectorAll(".btn-primary, .btn-sun").forEach(b => {
+document.querySelectorAll(".btn-primary, .btn-sun, .btn-wa").forEach(b => {
   b.addEventListener("click", (e) => confetti(e.clientX, e.clientY));
 });
