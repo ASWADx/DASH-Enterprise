@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="حماية DASH Enterprise — تشفير bcrypt، قفل ضد التخمين، ترخيص مربوط بالجهاز، وسجل تدقيق كامل.">
+<title>الأمان والحماية — DASH Enterprise</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>">
+</head>
+<body>
+
+<nav id="navbar"><div class="nav-box">
+  <a href="index.html" class="brand"><span class="logo">◆</span> DASH <small>Enterprise</small></a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">الرئيسية</a>
+    <a href="features.html">المميزات</a>
+    <a href="modules.html">الأقسام</a>
+    <a href="security.html">الأمان</a>
+    <a href="pricing.html">الأسعار</a>
+    <a href="faq.html">الأسئلة</a>
+    <a href="contact.html">تواصل</a>
+  </div>
+  <a href="contact.html" class="btn btn-primary nav-cta">اطلب نسختك 🚀</a>
+  <button id="menuBtn" aria-label="القائمة">☰</button>
+</div></nav>
+
+<header class="page-hero">
+  <div class="container reveal">
+    <h1>حماية <span class="bubble-word hl-sky">من طراز عسكري</span> 🛡️</h1>
+    <p>أمان بياناتك وترخيصك مأخوذ على أعلى درجات الجدية — هاي كل الطبقات.</p>
+  </div>
+</header>
+
+<section class="section" style="padding-top:40px;">
+  <div class="container">
+    <div class="grid g3">
+      <div class="card reveal tilt-l"><div class="ic ic-red">🔑</div><h3>تشفير bcrypt</h3><p>كلمات المرور لا تُخزَّن أبدًا كنص واضح — تشفير أحادي الاتجاه بمعيار عالمي مستخدم في البنوك، وحتى القديمة تُرقَّى تلقائيًا.</p></div>
+      <div class="card reveal"><div class="ic ic-orange">🛡️</div><h3>قفل ضد التخمين</h3><p>5 محاولات دخول خاطئة = قفل 5 دقائق محفوظ في قاعدة البيانات نفسها — إعادة تشغيل البرنامج ما بتفكّه.</p></div>
+      <div class="card reveal tilt-r"><div class="ic ic-purple">🖥️</div><h3>ترخيص مربوط بالجهاز</h3><p>كود التفعيل توقيع رقمي HMAC-SHA256 مشتق من بصمة الجهاز — الكود المولّد لجهاز لا يعمل على غيره رياضيًا.</p></div>
+      <div class="card reveal tilt-r"><div class="ic ic-teal">🔏</div><h3>ملف تفعيل مشفّر</h3><p>التفعيل محفوظ مشفّرًا بـ Fernet ويُعاد التحقق من توقيعه في كل تشغيل — أي تلاعب أو نسخ من جهاز آخر يُرفض فورًا.</p></div>
+      <div class="card reveal"><div class="ic ic-sun">📜</div><h3>سجل تدقيق كامل</h3><p>كل تسجيل دخول، محاولة فاشلة، تفعيل، ونسخة احتياطية تُسجَّل بالوقت والمستخدم — تعرف من فعل ماذا ومتى.</p></div>
+      <div class="card reveal tilt-l"><div class="ic ic-green">🗄️</div><h3>صلاحيات حسب الدور</h3><p>كل موظف يشوف فقط الأقسام المسموحة له — الويتر ما بيفتح المحاسبة، والمحاسب ما بيعدّل المخزون.</p></div>
+    </div>
+
+    <div class="sec-head reveal" style="margin-top:70px;"><h2>كيف بيشتغل <span class="bubble-word">الترخيص الذكي</span>؟ 🔐</h2></div>
+    <div class="container narrow">
+      <div class="steps reveal">
+        <div class="step"><span class="num"></span><div><h3>تثبّت البرنامج على جهازك</h3><p>يظهر لك "معرّف الجهاز" — بصمة فريدة مشتقة من عتاد جهازك (32 حرفًا).</p></div></div>
+        <div class="step"><span class="num"></span><div><h3>ترسلنا المعرّف</h3><p>نولّد لك كود تفعيل موقّعًا رقميًا خاصًا بجهازك وحده — مدى الحياة أو بمدة حسب الباقة.</p></div></div>
+        <div class="step"><span class="num"></span><div><h3>تدخل الكود مرة واحدة</h3><p>البرنامج يتفعّل ويحفظ التفعيل مشفّرًا — وما يطلبه منك ثانية أبدًا.</p></div></div>
+        <div class="step"><span class="num"></span><div><h3>حماية مستمرة بصمت</h3><p>في كل تشغيل يُعاد التحقق رياضيًا من التوقيع — النسخ المقرصنة والمنقولة لا تشتغل ببساطة.</p></div></div>
+      </div>
+
+      <div class="callout pink reveal">
+        🤝 <b>بدّلت جهازك؟</b> ولا يهمك — تواصل معنا ونصدر لك كود تفعيل جديدًا لجهازك الجديد فورًا.
+      </div>
+      <div class="callout reveal">
+        💾 <b>وبياناتك؟</b> كل شيء محلي على جهازك: لا سحابة، لا خوادم خارجية، لا أحد يشوف أرقامك غيرك.
+        ومع النسخ الاحتياطي التلقائي المجدول، حتى عطل الجهاز ما بيخوّفك.
+      </div>
+    </div>
+
+    <p class="center" style="margin-top:36px;">
+      <a href="pricing.html" class="btn btn-primary big">💎 شوف الباقات</a>
+      <a href="faq.html" class="btn btn-sun big" style="margin-inline-start:12px;">عندك أسئلة؟ 💬</a>
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-box">
+      <a href="index.html" class="brand" style="justify-content:center;"><span class="logo">◆</span> DASH <small>Enterprise</small></a>
+      <p>نظام إدارة متكامل للمطاعم والمقاهي وصالات الألعاب — يعمل محليًا وبياناتك عندك.</p>
+      <div class="foot-links">
+        <a href="features.html">المميزات</a><a href="modules.html">الأقسام</a>
+        <a href="security.html">الأمان</a><a href="pricing.html">الأسعار</a>
+        <a href="faq.html">الأسئلة</a><a href="contact.html">تواصل معنا</a>
+      </div>
+      <p class="mini">© 2026 DASH Enterprise — جميع الحقوق محفوظة</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
